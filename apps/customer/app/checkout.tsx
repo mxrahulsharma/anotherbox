@@ -18,7 +18,7 @@ export default function CheckoutScreen() {
   const [couponResult, setCouponResult] = useState<{ discount: number; finalAmount: number } | null>(null);
   const [couponError, setCouponError] = useState('');
   const [couponLoading, setCouponLoading] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<'COD' | 'ONLINE'>('COD');
+  const [paymentMethod, setPaymentMethod] = useState<'CASH_ON_DELIVERY' | 'UPI'>('CASH_ON_DELIVERY');
 
   const { data: profile } = useQuery({ queryKey: ['me'], queryFn: userApi.me });
   const addresses = profile?.addresses ?? [];
@@ -47,14 +47,13 @@ export default function CheckoutScreen() {
     mutationFn: () =>
       ordersApi.place({
         addressId: activeAddressId!,
-        storeId: storeId ?? 'store-north',
         items: items.map((i) => ({ productId: i.product.id, quantity: i.quantity })),
         couponCode: couponResult ? couponCode.toUpperCase() : undefined,
         paymentMethod,
       }),
     onSuccess: (res) => {
       clear();
-      router.replace(`/tracking/${res.orderId}`);
+      router.replace(`/tracking/${res.id}`);
     },
     onError: (e) => Alert.alert('Order failed', e instanceof Error ? e.message : 'Please try again'),
   });
@@ -157,19 +156,19 @@ export default function CheckoutScreen() {
 
         {/* Payment method */}
         <Section title="Payment method">
-          {(['COD', 'ONLINE'] as const).map((method) => (
+          {(['CASH_ON_DELIVERY', 'UPI'] as const).map((method) => (
             <TouchableOpacity
               key={method}
               onPress={() => setPaymentMethod(method)}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, borderBottomWidth: method === 'COD' ? 1 : 0, borderBottomColor: '#1c2620' }}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, borderBottomWidth: method === 'CASH_ON_DELIVERY' ? 1 : 0, borderBottomColor: '#1c2620' }}
             >
               <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: paymentMethod === method ? '#c8f047' : '#1c2620', backgroundColor: paymentMethod === method ? '#c8f047' : 'transparent' }} />
               <View>
                 <Text style={{ color: '#eae6da', fontSize: 14, fontWeight: '600' }}>
-                  {method === 'COD' ? '💵 Cash on delivery' : '📱 Pay online (Razorpay)'}
+                  {method === 'CASH_ON_DELIVERY' ? '💵 Cash on delivery' : '📱 Pay online (UPI)'}
                 </Text>
                 <Text style={{ color: '#6b7868', fontSize: 12 }}>
-                  {method === 'COD' ? 'Pay when your order arrives' : 'UPI, cards, net banking'}
+                  {method === 'CASH_ON_DELIVERY' ? 'Pay when your order arrives' : 'UPI, cards, net banking'}
                 </Text>
               </View>
             </TouchableOpacity>

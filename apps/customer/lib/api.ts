@@ -57,7 +57,7 @@ export const storesApi = {
 };
 
 export const ordersApi = {
-  place: (body: PlaceOrderBody) => post<{ orderId: string; razorpayOrderId: string; amount: number }>('/orders', body),
+  place: (body: PlaceOrderBody) => post<Order>('/orders', body),
   list: () => get<Order[]>('/orders'),
   detail: (id: string) => get<Order>(`/orders/${id}`),
   rate: (id: string, rating: number, comment: string) =>
@@ -156,10 +156,10 @@ export interface Order {
 
 export interface PlaceOrderBody {
   addressId: string;
-  storeId: string;
   items: { productId: string; quantity: number }[];
   couponCode?: string;
-  paymentMethod: 'ONLINE' | 'COD';
+  paymentMethod: 'CASH_ON_DELIVERY' | 'UPI' | 'CARD' | 'NET_BANKING';
+  notes?: string;
 }
 
 export interface RazorpayVerifyBody {
