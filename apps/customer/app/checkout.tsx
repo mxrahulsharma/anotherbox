@@ -82,7 +82,7 @@ export default function CheckoutScreen() {
         {/* Delivery address */}
         <Section title="Delivery address">
           {addresses.length === 0 ? (
-            <TouchableOpacity style={{ backgroundColor: '#111a15', borderRadius: 12, borderWidth: 1, borderColor: '#1c2620', borderStyle: 'dashed', padding: 16, alignItems: 'center', gap: 6 }}>
+            <TouchableOpacity onPress={() => router.push('/address/add')} style={{ backgroundColor: '#111a15', borderRadius: 12, borderWidth: 1, borderColor: '#1c2620', borderStyle: 'dashed', padding: 16, alignItems: 'center', gap: 6 }}>
               <Text style={{ fontSize: 24 }}>📍</Text>
               <Text style={{ color: '#c8f047', fontSize: 14, fontWeight: '600' }}>Add delivery address</Text>
             </TouchableOpacity>
@@ -103,6 +103,9 @@ export default function CheckoutScreen() {
                   </View>
                 </TouchableOpacity>
               ))}
+              <TouchableOpacity onPress={() => router.push('/address/add')} style={{ borderRadius: 10, borderWidth: 1, borderColor: '#1c2620', borderStyle: 'dashed', padding: 12, alignItems: 'center' }}>
+                <Text style={{ color: '#6b7868', fontSize: 13 }}>+ Add another address</Text>
+              </TouchableOpacity>
             </View>
           )}
         </Section>

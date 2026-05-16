@@ -131,7 +131,7 @@ export default function ProfileScreen() {
       {/* Quick links */}
       <View style={{ paddingHorizontal: 20, gap: 8 }}>
         <MenuRow emoji="📦" label="My orders" onPress={() => router.push('/orders')} />
-        <MenuRow emoji="📍" label="Saved addresses" onPress={() => {}} />
+        <MenuRow emoji="📍" label="Saved addresses" onPress={() => router.push('/address/add')} />
         <MenuRow emoji="🎟️" label="My coupons" onPress={() => {}} />
         <MenuRow emoji="🌟" label="Rate the app" onPress={() => {}} />
         <MenuRow emoji="💬" label="Help & support" onPress={() => {}} />

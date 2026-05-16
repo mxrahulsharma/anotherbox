@@ -91,8 +91,8 @@ export interface Address {
   label: string;
   line1: string;
   line2?: string;
+  area: string;
   city: string;
-  state: string;
   pincode: string;
   lat: number;
   lng: number;
