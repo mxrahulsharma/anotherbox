@@ -14,8 +14,8 @@ export class RazorpayService {
     const { keyId, keySecret } = config.razorpay
     if (!keyId || !keySecret) return null
     // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const Razorpay = require('razorpay') as { default: new (opts: { key_id: string; key_secret: string }) => { orders: { create: (opts: Record<string, unknown>) => Promise<unknown> } } }
-    return new Razorpay.default({ key_id: keyId, key_secret: keySecret })
+    const Razorpay = require('razorpay') as new (opts: { key_id: string; key_secret: string }) => { orders: { create: (opts: Record<string, unknown>) => Promise<unknown> } }
+    return new Razorpay({ key_id: keyId, key_secret: keySecret })
   }
 
   /** Create a Razorpay order for the given amount (paise). */
