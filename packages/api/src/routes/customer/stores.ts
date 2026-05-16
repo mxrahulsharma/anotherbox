@@ -28,7 +28,8 @@ router.get('/nearest', async (req, res, next) => {
         distanceKm: Math.round(s.distanceKm * 10) / 10,
       }))
 
-    res.json(ok(results))
+    if (!results.length) { res.status(404).json({ success: false, error: 'No stores found' }); return }
+    res.json(ok(results[0]))
   } catch (err) {
     next(err)
   }

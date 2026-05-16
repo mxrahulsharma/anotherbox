@@ -32,8 +32,8 @@ export async function sendOtpSms(phone: string, otp: string): Promise<void> {
   }
 
   // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const twilio = require('twilio') as { default: (sid: string, token: string) => { messages: { create: (opts: Record<string, string>) => Promise<void> } } }
-  const client = twilio.default(config.twilio.sid, config.twilio.authToken)
+  const twilio = require('twilio') as (sid: string, token: string) => { messages: { create: (opts: Record<string, string>) => Promise<void> } }
+  const client = twilio(config.twilio.sid, config.twilio.authToken)
   await client.messages.create({
     body: `Your AnotherBox OTP is: ${otp}. Valid for 5 minutes.`,
     from: config.twilio.phone,

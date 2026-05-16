@@ -5,6 +5,34 @@ import { ok } from '../../types'
 
 const router = Router()
 
+function unitToGrams(unit: string): number {
+  if (unit.endsWith('kg')) return parseFloat(unit) * 1000
+  if (unit.endsWith('g')) return parseFloat(unit)
+  if (unit.endsWith('ml')) return parseFloat(unit)
+  if (unit.endsWith('l')) return parseFloat(unit) * 1000
+  return 0
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function toProductDto(p: any) {
+  return {
+    id: p.id,
+    name: p.name,
+    description: p.description,
+    imageUrl: p.imageUrl ?? null,
+    pricePaise: p.price,
+    originalPricePaise: p.mrp,
+    weightGrams: unitToGrams(p.unit),
+    unit: p.unit,
+    inStock: p.isActive,
+    tags: p.tags,
+    category: p.category,
+    rating: p.rating ?? null,
+    createdAt: p.createdAt,
+    updatedAt: p.updatedAt,
+  }
+}
+
 // GET /v1/products
 router.get('/', async (req, res, next) => {
   try {
@@ -26,7 +54,7 @@ router.get('/', async (req, res, next) => {
       ]
     }
 
-    const [products, total] = await Promise.all([
+    const [rawProducts, total] = await Promise.all([
       prisma.product.findMany({
         where,
         include: {
@@ -42,7 +70,8 @@ router.get('/', async (req, res, next) => {
       prisma.product.count({ where }),
     ])
 
-    res.json(ok(products, {
+    const products = rawProducts.map(toProductDto)
+    res.json(ok({ products, total }, {
       page: query.page,
       pageSize: query.pageSize,
       total,
@@ -61,7 +90,7 @@ router.get('/:id', async (req, res, next) => {
       include: { category: true, inventory: { include: { store: true } } },
     })
     if (!product) { res.status(404).json({ success: false, error: 'Product not found' }); return }
-    res.json(ok(product))
+    res.json(ok(toProductDto(product)))
   } catch (err) {
     next(err)
   }
