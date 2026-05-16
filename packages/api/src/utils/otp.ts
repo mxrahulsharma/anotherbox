@@ -25,8 +25,8 @@ export function verifyOtp(phone: string, otp: string): boolean {
 export async function sendOtpSms(phone: string, otp: string): Promise<void> {
   const { config } = await import('../config')
 
-  if (config.isDev || !config.twilio.sid) {
-    // Dev: just log the OTP
+  if (!config.twilio.sid) {
+    // Dev fallback: log OTP when Twilio not configured
     console.warn(`[OTP] ${phone} → ${otp}`)
     return
   }

@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@anotherbox/ui-native": "workspace:*",
+    "@expo/metro-runtime": "6.1.2",
     "@expo/vector-icons": "^15.1.1",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@tanstack/react-query": "^5.37.1",

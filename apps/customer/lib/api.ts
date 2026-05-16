@@ -39,9 +39,9 @@ const del = <T>(path: string) => request<T>(path, { method: 'DELETE' });
 
 // Auth
 export const authApi = {
-  sendOtp: (phone: string) => post<{ message: string }>('/auth/otp/send', { phone }),
+  sendOtp: (phone: string) => post<{ message: string }>('/auth/send-otp', { phone }),
   verifyOtp: (phone: string, otp: string) =>
-    post<{ token: string; user: User }>('/auth/otp/verify', { phone, otp }),
+    post<{ token: string; user: User }>('/auth/verify-otp', { phone, otp }),
 };
 
 // Customer
