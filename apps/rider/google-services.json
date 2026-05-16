@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "757557538992",
+    "project_number": "92678432393",
     "project_id": "anotherbox-f7cef",
-    "storage_bucket": "anotherbox-f7cef.appspot.com"
+    "storage_bucket": "anotherbox-f7cef.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:757557538992:android:b2c3d4e5f6000002",
+        "mobilesdk_app_id": "1:92678432393:android:a97b08b91d3fe7bf444858",
         "android_client_info": {
           "package_name": "in.anotherbox.rider"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyA1s2WIVHuKEGWB5n3bKU703UwFlwJXX7Y"
+          "current_key": "AIzaSyA69cUkcK0DOFUfHGP82iY7xEPzk8Ztwv0"
         }
       ],
       "services": {
