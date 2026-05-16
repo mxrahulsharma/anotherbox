@@ -113,6 +113,7 @@ export interface Product {
   originalPricePaise?: number;
   imageUrl: string;
   weightGrams: number;
+  unit: string;
   description?: string;
   category: Category;
   inStock: boolean;
