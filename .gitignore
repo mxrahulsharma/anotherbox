@@ -43,3 +43,6 @@ pnpm-debug.log*
 
 # AWS / secrets
 *.pem
+
+# Claude Code
+.claude/

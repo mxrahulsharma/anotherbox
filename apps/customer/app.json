@@ -23,6 +23,12 @@
     },
     "android": {
       "package": "in.anotherbox.customer",
+      "googleServicesFile": "./google-services.json",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyA1s2WIVHuKEGWB5n3bKU703UwFlwJXX7Y"
+        }
+      },
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#07090a"
@@ -31,7 +37,9 @@
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION",
         "RECEIVE_BOOT_COMPLETED",
-        "VIBRATE"
+        "VIBRATE",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
       ]
     },
     "plugins": [
@@ -40,12 +48,22 @@
       "expo-font",
       [
         "expo-location",
-        { "locationAlwaysAndWhenInUsePermission": "Allow AnotherBox to use your location for delivery." }
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow AnotherBox to use your location for delivery."
+        }
       ],
       "expo-notifications"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "b0f6c419-120d-4fc2-8f87-2519de4f8060"
+      }
     }
   }
 }
