@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "AnotherBox",
+    "slug": "anotherbox-customer",
+    "version": "1.0.0",
+    "sdkVersion": "54.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "anotherbox",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "backgroundColor": "#07090a",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "in.anotherbox.customer",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "AnotherBox needs your location to find the nearest store and estimate delivery time.",
+        "NSLocationAlwaysUsageDescription": "AnotherBox needs your location to track your delivery."
+      }
+    },
+    "android": {
+      "package": "in.anotherbox.customer",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#07090a"
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ]
+    },
+    "plugins": [
+      "expo-dev-client",
+      "expo-router",
+      "expo-font",
+      [
+        "expo-location",
+        { "locationAlwaysAndWhenInUsePermission": "Allow AnotherBox to use your location for delivery." }
+      ],
+      "expo-notifications"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

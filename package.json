@@ -1,0 +1,31 @@
+{
+  "name": "anotherbox",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "db:generate": "pnpm --filter @anotherbox/db prisma generate",
+    "db:push": "pnpm --filter @anotherbox/db prisma db push",
+    "db:migrate": "pnpm --filter @anotherbox/db prisma migrate dev",
+    "db:seed": "pnpm --filter @anotherbox/db db:seed",
+    "db:studio": "pnpm --filter @anotherbox/db prisma studio"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.1.4",
+  "pnpm": {
+    "overrides": {
+      "react-native-worklets": "workspace:*"
+    }
+  }
+}

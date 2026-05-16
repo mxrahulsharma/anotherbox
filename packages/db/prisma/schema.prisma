@@ -1,0 +1,389 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ENUMS
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum OrderStatus {
+  PLACED
+  CONFIRMED
+  PICKING
+  READY
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  UPI
+  CARD
+  CASH_ON_DELIVERY
+  NET_BANKING
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum RiderStatus {
+  OFFLINE
+  ONLINE
+  BUSY
+  BREAK
+}
+
+enum POStatus {
+  PENDING
+  CONFIRMED
+  DELIVERED
+  CANCELLED
+}
+
+enum UserRole {
+  CUSTOMER
+  RIDER
+  ADMIN
+  SUPPLIER
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AUTH
+// ─────────────────────────────────────────────────────────────────────────────
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         UserRole @default(ADMIN)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admin_users")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CUSTOMER
+// ─────────────────────────────────────────────────────────────────────────────
+
+model User {
+  id            String    @id @default(cuid())
+  phone         String    @unique
+  name          String?
+  email         String?
+  fcmToken      String?
+  loyaltyPoints Int       @default(0)
+  addresses     Address[]
+  orders        Order[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@map("users")
+}
+
+model Address {
+  id        String  @id @default(cuid())
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label     String  // "Home" | "Work" | "Other"
+  line1     String
+  line2     String?
+  area      String  // e.g. "Railway Colony", "Gandhi Nagar"
+  city      String  @default("Udhampur")
+  pincode   String
+  lat       Float
+  lng       Float
+  isDefault Boolean @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("addresses")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// STORE
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Store {
+  id        String      @id @default(cuid())
+  name      String
+  zone      String      // "North" | "South"
+  address   String
+  lat       Float
+  lng       Float
+  radiusKm  Float       @default(2.5)
+  isActive  Boolean     @default(true)
+  phone     String?
+  riders    Rider[]
+  inventory Inventory[]
+  orders    Order[]
+  pos       PurchaseOrder[]
+  createdAt DateTime    @default(now())
+
+  @@map("stores")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CATALOGUE
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String
+  emoji     String
+  slug      String    @unique
+  sortOrder Int       @default(0)
+  isActive  Boolean   @default(true)
+  products  Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  name        String
+  description String?
+  imageUrl    String?
+  categoryId  String
+  category    Category    @relation(fields: [categoryId], references: [id])
+  unit        String      // "500g" | "1kg" | "bunch" | "piece" | "dozen" | "tray"
+  price       Int         // in paise — e.g. ₹28 = 2800
+  mrp         Int         // in paise
+  isActive    Boolean     @default(true)
+  tags        String[]    // ["fresh", "local", "seasonal", "daily"]
+  inventory   Inventory[]
+  orderItems  OrderItem[]
+  poItems     POItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@map("products")
+}
+
+model Inventory {
+  id         String   @id @default(cuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id])
+  storeId    String
+  store      Store    @relation(fields: [storeId], references: [id])
+  quantity   Int      // in grams for produce; in units for packaged items
+  lowStockAt Int      @default(10)
+  updatedAt  DateTime @updatedAt
+
+  @@unique([productId, storeId])
+  @@map("inventory")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ORDERS
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Order {
+  id                String        @id @default(cuid())
+  userId            String
+  user              User          @relation(fields: [userId], references: [id])
+  storeId           String
+  store             Store         @relation(fields: [storeId], references: [id])
+  riderId           String?
+  rider             Rider?        @relation(fields: [riderId], references: [id])
+  status            OrderStatus   @default(PLACED)
+  items             OrderItem[]
+  addressSnapshot   Json          // snapshot of full address at order time
+  subtotal          Int           // paise
+  deliveryFee       Int           // paise (0 if free)
+  discount          Int           @default(0) // paise
+  total             Int           // paise
+  paymentMethod     PaymentMethod
+  paymentStatus     PaymentStatus @default(PENDING)
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  notes             String?
+  couponCode        String?
+  etaMinutes        Int?          // estimated delivery time at order placement
+  placedAt          DateTime      @default(now())
+  confirmedAt       DateTime?
+  pickedAt          DateTime?
+  outForDeliveryAt  DateTime?
+  deliveredAt       DateTime?
+  cancelledAt       DateTime?
+  rating            Int?          // 1–5
+  ratingNote        String?
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  price     Int     // locked price at time of order (paise)
+  total     Int     // price × quantity
+
+  @@map("order_items")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RIDER
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Rider {
+  id           String      @id @default(cuid())
+  name         String
+  phone        String      @unique
+  pinHash      String      // 4-digit PIN (bcrypt hashed)
+  storeId      String
+  store        Store       @relation(fields: [storeId], references: [id])
+  status       RiderStatus @default(OFFLINE)
+  lat          Float?
+  lng          Float?
+  fcmToken     String?
+  vehicleType  String      @default("motorcycle")
+  vehicleNo    String?
+  isVerified   Boolean     @default(false)
+  isActive     Boolean     @default(true)
+  rating       Float       @default(5.0)
+  totalOrders  Int         @default(0)
+  orders       Order[]
+  earnings     Earning[]
+  joinedAt     DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@map("riders")
+}
+
+model Earning {
+  id       String    @id @default(cuid())
+  riderId  String
+  rider    Rider     @relation(fields: [riderId], references: [id])
+  orderId  String    @unique
+  base     Int       // paise — base delivery fee (₹35 = 3500)
+  bonus    Int       @default(0) // surge / peak bonus
+  fuel     Int       @default(0) // fuel allowance
+  total    Int       // base + bonus + fuel
+  date     DateTime  @default(now())
+  paid     Boolean   @default(false)
+  paidAt   DateTime?
+
+  @@map("earnings")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SUPPLIER
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Supplier {
+  id           String           @id @default(cuid())
+  name         String
+  phone        String           @unique
+  email        String?          @unique
+  passwordHash String?
+  gstNumber    String?
+  address      String
+  categories   String[]         // e.g. ["Vegetables", "Fruits"]
+  bankAccount  String?
+  ifscCode     String?
+  rating       Float            @default(5.0)
+  isActive     Boolean          @default(true)
+  pos          PurchaseOrder[]
+  payments     SupplierPayment[]
+  joinedAt     DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@map("suppliers")
+}
+
+model PurchaseOrder {
+  id          String    @id @default(cuid())
+  supplierId  String
+  supplier    Supplier  @relation(fields: [supplierId], references: [id])
+  storeId     String
+  store       Store     @relation(fields: [storeId], references: [id])
+  items       POItem[]
+  status      POStatus  @default(PENDING)
+  totalAmount Int       // paise
+  scheduledAt DateTime
+  fulfilledAt DateTime?
+  notes       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("purchase_orders")
+}
+
+model POItem {
+  id           String        @id @default(cuid())
+  poId         String
+  po           PurchaseOrder @relation(fields: [poId], references: [id], onDelete: Cascade)
+  productId    String
+  product      Product       @relation(fields: [productId], references: [id])
+  quantity     Int
+  unit         String
+  pricePerUnit Int           // paise
+  total        Int           // pricePerUnit × quantity
+
+  @@map("po_items")
+}
+
+model SupplierPayment {
+  id         String   @id @default(cuid())
+  supplierId String
+  supplier   Supplier @relation(fields: [supplierId], references: [id])
+  amount     Int      // paise
+  reference  String?
+  status     String   @default("PENDING") // PENDING | PAID | OVERDUE
+  dueAt      DateTime
+  paidAt     DateTime?
+  createdAt  DateTime @default(now())
+
+  @@map("supplier_payments")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// COUPONS
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Coupon {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  type        String   // "PERCENT" | "FLAT"
+  value       Int      // percent (e.g. 20) or paise (e.g. 5000 for ₹50)
+  minOrder    Int      @default(0) // minimum order value in paise
+  maxDiscount Int?     // cap for PERCENT coupons (paise)
+  usageLimit  Int?     // null = unlimited
+  usageCount  Int      @default(0)
+  validFrom   DateTime
+  validUntil  DateTime
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  @@map("coupons")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LOYALTY
+// ─────────────────────────────────────────────────────────────────────────────
+
+model LoyaltyTransaction {
+  id        String   @id @default(cuid())
+  userId    String
+  orderId   String?
+  type      String   // "EARN" | "REDEEM"
+  points    Int
+  note      String?
+  createdAt DateTime @default(now())
+
+  @@map("loyalty_transactions")
+}

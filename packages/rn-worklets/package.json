@@ -1,0 +1,7 @@
+{
+  "name": "react-native-worklets",
+  "version": "0.1.0",
+  "private": false,
+  "main": "index.js",
+  "description": "Stub package to satisfy NativeWind 4.2.x peer dependency"
+}

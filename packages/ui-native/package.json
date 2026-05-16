@@ -1,0 +1,19 @@
+{
+  "name": "@anotherbox/ui-native",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./src/index.ts",
+  "scripts": {
+    "lint": "eslint src",
+    "build": "tsc"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-native": "^0.74.0"
+  },
+  "devDependencies": {
+    "@anotherbox/config": "workspace:*",
+    "@types/react": "^18.3.2",
+    "typescript": "^5.4.5"
+  }
+}

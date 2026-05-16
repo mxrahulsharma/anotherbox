@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "AnotherBox Rider",
+    "slug": "anotherbox-rider",
+    "version": "1.0.0",
+    "sdkVersion": "54.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "anotherbox-rider",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "backgroundColor": "#07090a",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "in.anotherbox.rider",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "AnotherBox needs your location to assign deliveries and track your route.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "AnotherBox tracks your location while you are on delivery."
+      }
+    },
+    "android": {
+      "package": "in.anotherbox.rider",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#07090a"
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ]
+    },
+    "plugins": [
+      "expo-dev-client",
+      "expo-router",
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "AnotherBox tracks your location during deliveries.",
+          "locationAlwaysPermission": "AnotherBox tracks your location in background during active delivery."
+        }
+      ],
+      "expo-notifications"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

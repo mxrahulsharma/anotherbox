@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Prevent white flash — set bg before hydration */
+html, body {
+  background-color: #07090a;
+  color: #eae6da;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(200, 240, 71, 0.25);
+  color: #eae6da;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #07090a; }
+::-webkit-scrollbar-thumb { background: #3a4238; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #c8f047; }
+
+/* Reveal animation utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children inside a reveal-group */
+.reveal-group .reveal:nth-child(1) { transition-delay: 0.05s; }
+.reveal-group .reveal:nth-child(2) { transition-delay: 0.15s; }
+.reveal-group .reveal:nth-child(3) { transition-delay: 0.25s; }
+.reveal-group .reveal:nth-child(4) { transition-delay: 0.35s; }
+.reveal-group .reveal:nth-child(5) { transition-delay: 0.45s; }
+.reveal-group .reveal:nth-child(6) { transition-delay: 0.55s; }
+.reveal-group .reveal:nth-child(7) { transition-delay: 0.65s; }
+.reveal-group .reveal:nth-child(8) { transition-delay: 0.75s; }
+
+/* Noise texture overlay for depth */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+@layer utilities {
+  .text-gradient-lime {
+    background: linear-gradient(135deg, #c8f047 0%, #a8e000 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .border-glow {
+    box-shadow: 0 0 0 1px rgba(200, 240, 71, 0.3), 0 0 20px rgba(200, 240, 71, 0.05);
+  }
+  .card-surface {
+    background: #0d1210;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+  }
+  .card-surface2 {
+    background: #131a12;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+  }
+}
