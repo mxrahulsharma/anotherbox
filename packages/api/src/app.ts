@@ -13,15 +13,21 @@ export function createApp() {
   app.use(helmet())
 
   // ── CORS ────────────────────────────────────────────────────────────────────
+  const allowedOrigins = [
+    'http://localhost:3000',
+    'http://localhost:3001',
+    'http://localhost:3002',
+    'https://anotherbox.in',
+    'https://admin.anotherbox.in',
+    'https://supplier.anotherbox.in',
+    /\.vercel\.app$/,
+  ]
   app.use(cors({
-    origin: [
-      'http://localhost:3000',   // web
-      'http://localhost:3001',   // admin
-      'http://localhost:3002',   // supplier
-      'https://anotherbox.in',
-      'https://admin.anotherbox.in',
-      'https://supplier.anotherbox.in',
-    ],
+    origin: (origin, cb) => {
+      if (!origin) return cb(null, true)
+      const ok = allowedOrigins.some(o => typeof o === 'string' ? o === origin : o.test(origin))
+      cb(ok ? null : new Error('CORS'), ok)
+    },
     credentials: true,
   }))
 
