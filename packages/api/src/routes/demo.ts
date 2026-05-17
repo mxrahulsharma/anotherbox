@@ -8,7 +8,7 @@ const router = Router()
 
 // POST /v1/admin/setup-demo
 // Idempotent — safe to run multiple times. Creates demo accounts and sample orders.
-router.post('/admin/setup-demo', async (_req, res, next) => {
+router.post('/setup-demo', async (_req, res, next) => {
   try {
     if (process.env.DEMO_MODE !== 'true') {
       res.status(403).json(fail('Demo setup only available in DEMO_MODE'))
