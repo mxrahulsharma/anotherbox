@@ -19,7 +19,7 @@ router.post('/setup-demo', async (_req, res, next) => {
 
     // ── Admin ──────────────────────────────────────────────────────────────────
     const adminHash = await hash('demo1234')
-    await prisma.admin.upsert({
+    await prisma.adminUser.upsert({
       where: { email: 'demo@anotherbox.in' },
       update: { passwordHash: adminHash },
       create: { email: 'demo@anotherbox.in', name: 'Demo Admin', passwordHash: adminHash, role: 'ADMIN' },
