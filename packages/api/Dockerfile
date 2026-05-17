@@ -29,8 +29,8 @@ COPY packages/api     ./packages/api
 COPY packages/db      ./packages/db
 COPY packages/config  ./packages/config
 
-# Generate Prisma client (must run after schema is copied)
-RUN npx prisma generate --schema=./packages/db/prisma/schema.prisma
+# Generate Prisma client using the project's installed version (v5), not npx global
+RUN pnpm --filter @anotherbox/db exec prisma generate
 
 EXPOSE 4000
 
