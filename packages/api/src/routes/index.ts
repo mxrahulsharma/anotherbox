@@ -89,8 +89,8 @@ router.use('/rider', riderRouter)
 // ── Admin ─────────────────────────────────────────────────────────────────────
 router.use('/admin', adminRouter)
 
-// ── Demo setup (DEMO_MODE=true only) ─────────────────────────────────────────
-router.use('/admin', demoRouter)
+// ── Demo setup — mounted at root, not under /admin (which requires auth) ──────
+router.use('/', demoRouter)
 
 // ── Supplier ──────────────────────────────────────────────────────────────────
 router.use('/supplier', supplierRouter)
