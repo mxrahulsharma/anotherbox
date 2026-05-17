@@ -1,4 +1,4 @@
-const BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/v1'
+const BASE = process.env.NEXT_PUBLIC_API_URL || 'https://anotherbox-production.up.railway.app/v1'
 
 function getToken(): string | null {
   if (typeof window === 'undefined') return null
