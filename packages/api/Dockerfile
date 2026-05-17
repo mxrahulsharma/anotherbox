@@ -29,6 +29,9 @@ COPY packages/api     ./packages/api
 COPY packages/db      ./packages/db
 COPY packages/config  ./packages/config
 
+# Install OpenSSL so Prisma can detect the correct version (Alpine doesn't include it by default)
+RUN apk add --no-cache openssl
+
 # Generate Prisma client using the project's installed version (v5), not npx global
 RUN pnpm --filter @anotherbox/db exec prisma generate
 
