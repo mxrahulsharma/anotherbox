@@ -34,5 +34,5 @@ RUN pnpm --filter @anotherbox/db exec prisma generate
 
 EXPOSE 4000
 
-# Run via tsx so @anotherbox/db TypeScript workspace exports resolve correctly
-CMD ["node_modules/.bin/tsx", "packages/api/src/index.ts"]
+# Run via tsx — use pnpm exec so it finds tsx in packages/api/node_modules/.bin/
+CMD ["pnpm", "--filter", "@anotherbox/api", "exec", "tsx", "src/index.ts"]
