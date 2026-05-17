@@ -92,7 +92,7 @@ router.post('/setup-demo', async (_req, res, next) => {
     if (existingOrders < 5 && store && demoAddress) {
       const products = await prisma.product.findMany({ take: 5, where: { isActive: true } })
 
-      const statuses = ['DELIVERED', 'DELIVERED', 'DELIVERED', 'CONFIRMED', 'PENDING'] as const
+      const statuses = ['DELIVERED', 'DELIVERED', 'DELIVERED', 'CONFIRMED', 'PLACED'] as const
       for (let i = 0; i < Math.min(5, products.length); i++) {
         const product = products[i]!
         await prisma.order.create({
@@ -100,6 +100,7 @@ router.post('/setup-demo', async (_req, res, next) => {
             userId: demoCustomer.id,
             storeId: store.id,
             status: statuses[i]!,
+            subtotal: product.price,
             total: product.price + 1500,
             deliveryFee: 1500,
             discount: 0,
