@@ -31,6 +31,8 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 const get  = <T>(path: string) => request<T>(path);
 const post = <T>(path: string, body?: unknown) =>
   request<T>(path, { method: 'POST', body: body ? JSON.stringify(body) : undefined });
+const put = <T>(path: string, body?: unknown) =>
+  request<T>(path, { method: 'PUT', body: body ? JSON.stringify(body) : undefined });
 const patch = <T>(path: string, body?: unknown) =>
   request<T>(path, { method: 'PATCH', body: body ? JSON.stringify(body) : undefined });
 
@@ -42,17 +44,17 @@ export const authApi = {
 
 // ─── Rider ───────────────────────────────────────────────────────────────────
 export const riderApi = {
-  profile: () => get<RiderProfile>('/rider/profile'),
-  updateStatus: (status: RiderStatus) => patch('/rider/status', { status }),
-  pingLocation: (lat: number, lng: number) => post('/rider/location', { lat, lng }),
+  profile: () => get<RiderProfile>('/rider/me'),
+  updateStatus: (status: RiderStatus) => put('/rider/me/status', { status }),
+  pingLocation: (lat: number, lng: number) => put('/rider/me/location', { lat, lng }),
 
-  activeOrder: () => get<Order | null>('/rider/orders/active'),
-  orderHistory: (page = 1) => get<{ orders: Order[]; total: number }>(`/rider/orders?page=${page}`),
+  activeOrder: () => get<Order | null>('/rider/orders/current'),
+  orderHistory: (page = 1) => get<{ orders: Order[]; total: number }>(`/rider/orders/history?page=${page}`),
 
-  acceptOrder: (orderId: string) => post(`/rider/orders/${orderId}/accept`),
-  markPicked: (orderId: string) => post(`/rider/orders/${orderId}/picked`),
+  acceptOrder: (orderId: string) => put(`/rider/orders/${orderId}/accept`),
+  markPicked: (orderId: string) => put(`/rider/orders/${orderId}/picked`),
   markDelivered: (orderId: string, otp: string) =>
-    post(`/rider/orders/${orderId}/delivered`, { otp }),
+    put(`/rider/orders/${orderId}/delivered`, { otp }),
 
   earnings: () => get<EarningsSummary>('/rider/earnings'),
   requestPayout: () => post('/rider/earnings/payout'),
