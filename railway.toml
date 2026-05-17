@@ -6,4 +6,4 @@ dockerfilePath = "packages/api/Dockerfile"
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 3
 healthcheckPath = "/v1/health"
-healthcheckTimeout = 30
+healthcheckTimeout = 120
