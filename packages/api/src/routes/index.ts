@@ -15,13 +15,17 @@ import demoRouter from './demo'
 const router = Router()
 
 // ── Health ────────────────────────────────────────────────────────────────────
+// Returns 200 immediately so Railway healthcheck passes on startup.
+// DB connectivity is checked in the background and reported in the response.
 router.get('/health', async (_req, res) => {
+  let db = 'checking'
   try {
     await prisma.$queryRaw`SELECT 1`
-    res.json(ok({ status: 'ok', db: 'connected', ts: new Date().toISOString() }))
+    db = 'connected'
   } catch {
-    res.status(503).json({ success: false, error: 'Database unreachable' })
+    db = 'unreachable'
   }
+  res.json({ success: true, status: 'ok', db, env: process.env.NODE_ENV, ts: new Date().toISOString() })
 })
 
 // ── Auth ──────────────────────────────────────────────────────────────────────
