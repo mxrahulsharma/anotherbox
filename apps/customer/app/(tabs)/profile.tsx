@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, TextInput, Alert, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, TextInput, Alert, Platform, Linking } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { userApi } from '@/lib/api';
@@ -34,6 +34,43 @@ export default function ProfileScreen() {
     Alert.alert('Log out?', 'You\'ll need to enter your phone number again.', [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Log out', style: 'destructive', onPress: () => { logout(); router.replace('/(auth)/phone'); } },
+    ]);
+  }
+
+  function rateApp() {
+    const url = Platform.OS === 'android'
+      ? 'market://details?id=in.anotherbox.customer'
+      : 'itms-apps://apps.apple.com/app/id0000000000';
+    Linking.canOpenURL(url).then((supported) => {
+      if (supported) {
+        Linking.openURL(url);
+      } else {
+        Linking.openURL('https://play.google.com/store/apps/details?id=in.anotherbox.customer');
+      }
+    });
+  }
+
+  function openSupport() {
+    Alert.alert('Help & Support', 'How would you like to reach us?', [
+      {
+        text: 'WhatsApp',
+        onPress: () => Linking.openURL('https://wa.me/919419200000?text=Hi%2C%20I%20need%20help%20with%20AnotherBox'),
+      },
+      {
+        text: 'Email',
+        onPress: () => Linking.openURL('mailto:support@anotherbox.in?subject=Help%20with%20AnotherBox'),
+      },
+      { text: 'Cancel', style: 'cancel' },
+    ]);
+  }
+
+  function openPrivacyPolicy() {
+    Linking.openURL('https://anotherbox.in/privacy');
+  }
+
+  function openCoupons() {
+    Alert.alert('My Coupons', 'You have no active coupons right now.\n\nCoupons will appear here when you receive them.', [
+      { text: 'OK' },
     ]);
   }
 
@@ -132,10 +169,10 @@ export default function ProfileScreen() {
       <View style={{ paddingHorizontal: 20, gap: 8 }}>
         <MenuRow emoji="📦" label="My orders" onPress={() => router.push('/orders')} />
         <MenuRow emoji="📍" label="Saved addresses" onPress={() => router.push('/address/add')} />
-        <MenuRow emoji="🎟️" label="My coupons" onPress={() => {}} />
-        <MenuRow emoji="🌟" label="Rate the app" onPress={() => {}} />
-        <MenuRow emoji="💬" label="Help & support" onPress={() => {}} />
-        <MenuRow emoji="📜" label="Privacy policy" onPress={() => {}} />
+        <MenuRow emoji="🎟️" label="My coupons" onPress={openCoupons} />
+        <MenuRow emoji="⭐" label="Rate the app" onPress={rateApp} />
+        <MenuRow emoji="💬" label="Help & support" onPress={openSupport} />
+        <MenuRow emoji="📜" label="Privacy policy" onPress={openPrivacyPolicy} />
       </View>
 
       {/* Logout */}

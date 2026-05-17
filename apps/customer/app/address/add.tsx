@@ -47,18 +47,37 @@ export default function AddAddressScreen() {
     setLocating(true);
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') { Alert.alert('Permission denied', 'Allow location to auto-detect coordinates.'); return; }
-      const loc = await Location.getCurrentPositionAsync({});
+      if (status !== 'granted') {
+        Alert.alert('Location permission denied', 'Go to Settings → AnotherBox → Location and allow access.');
+        return;
+      }
+      const loc = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
       setCoords({ lat: loc.coords.latitude, lng: loc.coords.longitude });
-      // Reverse geocode to fill area/pincode
-      const [place] = await Location.reverseGeocodeAsync({ latitude: loc.coords.latitude, longitude: loc.coords.longitude });
+
+      const [place] = await Location.reverseGeocodeAsync({
+        latitude: loc.coords.latitude,
+        longitude: loc.coords.longitude,
+      });
+
       if (place) {
-        if (place.district || place.subregion) setArea(place.district ?? place.subregion ?? '');
+        // Line 1: street number + street name, or landmark name
+        const streetLine = [place.streetNumber, place.street].filter(Boolean).join(' ');
+        if (streetLine) setLine1(streetLine);
+        else if (place.name) setLine1(place.name);
+
+        // Line 2: sublocality / neighborhood
+        const sub = (place as any).subLocality ?? (place as any).neighborhood ?? '';
+        if (sub) setLine2(sub);
+
+        // Area: district → subregion → city
+        const areaVal = place.district ?? place.subregion ?? place.city ?? '';
+        if (areaVal) setArea(areaVal);
+
+        // Pincode
         if (place.postalCode) setPincode(place.postalCode);
-        if (place.street && !line1) setLine1(place.street);
       }
     } catch {
-      Alert.alert('Error', 'Could not detect location');
+      Alert.alert('Error', 'Could not detect location. Please fill the address manually.');
     } finally {
       setLocating(false);
     }
@@ -105,11 +124,11 @@ export default function AddAddressScreen() {
         >
           {locating ? <ActivityIndicator size="small" color="#c8f047" /> : <Text style={{ fontSize: 18 }}>📡</Text>}
           <View style={{ flex: 1 }}>
-            <Text style={{ color: '#eae6da', fontSize: 14, fontWeight: '600' }}>
-              {coords ? '✅ Location detected' : 'Use current location'}
+            <Text style={{ color: coords ? '#c8f047' : '#eae6da', fontSize: 14, fontWeight: '600' }}>
+              {locating ? 'Detecting location…' : coords ? '✓ Location detected' : 'Use current location'}
             </Text>
             <Text style={{ color: '#6b7868', fontSize: 12 }}>
-              {coords ? `${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}` : 'Auto-fills area and pincode'}
+              {coords ? `${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)} · Tap to refresh` : 'Auto-fills address fields from GPS'}
             </Text>
           </View>
         </TouchableOpacity>

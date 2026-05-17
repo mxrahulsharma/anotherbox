@@ -1,5 +1,4 @@
-import { View, Text, TouchableOpacity } from 'react-native';
-import { Image } from 'expo-image';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { useCartStore } from '@/stores/cartStore';
 import { QuantityControl } from './QuantityControl';
 import { formatRupees } from '@/lib/utils';
@@ -37,11 +36,9 @@ export function ProductCard({ product, storeId, onPress }: ProductCardProps) {
         <View style={{ height: 100, borderRadius: 8, backgroundColor: '#111a15', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
           {product.imageUrl ? (
             <Image
-              source={product.imageUrl}
+              source={{ uri: product.imageUrl }}
               style={{ width: '100%', height: '100%' }}
-              contentFit="cover"
-              transition={200}
-              placeholder={{ thumbhash: '' }}
+              resizeMode="cover"
             />
           ) : (
             <Text style={{ fontSize: 36 }}>🥬</Text>
