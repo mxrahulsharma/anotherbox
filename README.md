@@ -5,12 +5,10 @@
 
 | | Link |
 |--|--|
-| 🌐 Website | https://anotherbox.in |
-| 🔧 Admin dashboard | https://admin.anotherbox.in |
-| 🏭 Supplier portal | https://supplier.anotherbox.in |
-| ⚡ API | https://api.anotherbox.in/v1/health |
-| 📊 Status | https://status.anotherbox.in |
-| 🎬 Demo video | [Loom link] |
+| 🌐 Website | https://anotherbox-web.vercel.app |
+| 🔧 Admin dashboard | https://anotherbox.vercel.app |
+| 🏭 Supplier portal | https://anotherbox-supplier.vercel.app |
+| ⚡ API | https://anotherbox-production.up.railway.app/v1/health |
 
 ## Demo credentials
 
@@ -54,15 +52,13 @@ Razorpay · Google Maps · Vercel · Railway · Supabase
 
 | App | Platform | URL |
 |-----|----------|-----|
-| apps/web | Vercel | anotherbox.in |
-| apps/admin | Vercel | admin.anotherbox.in |
-| apps/supplier | Vercel | supplier.anotherbox.in |
-| packages/api | Railway (Docker) | api.anotherbox.in |
+| apps/web | Vercel | https://anotherbox-web.vercel.app |
+| apps/admin | Vercel | https://anotherbox.vercel.app |
+| apps/supplier | Vercel | https://anotherbox-supplier.vercel.app |
+| packages/api | Railway (Docker) | https://anotherbox-production.up.railway.app |
 | PostgreSQL | Supabase | (internal) |
-| Redis | Railway | (internal) |
-| Product images | AWS S3 | assets.anotherbox.in |
-| apps/customer | Expo EAS | APK + QR code |
-| apps/rider | Expo EAS | APK + QR code |
+| apps/customer | Expo EAS | APK via expo.dev |
+| apps/rider | Expo EAS | APK via expo.dev |
 
 ## Local development
 
