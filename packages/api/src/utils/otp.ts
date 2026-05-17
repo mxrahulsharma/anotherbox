@@ -10,6 +10,12 @@ export function storeOtp(phone: string, otp: string): void {
 }
 
 export function verifyOtp(phone: string, otp: string): boolean {
+  // Demo mode bypass — accept OTP 123456 for demo phone numbers
+  if (process.env.DEMO_MODE === 'true' && otp === '123456') {
+    const bare = phone.replace('+91', '')
+    if (bare === '9999000000' || bare === '9999000002') return true
+  }
+
   const entry = otpStore.get(phone)
   if (!entry) return false
   if (Date.now() > entry.expiresAt) {

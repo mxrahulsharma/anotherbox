@@ -10,6 +10,7 @@ import usersRouter from './customer/users'
 import riderRouter from './rider'
 import adminRouter from './admin'
 import supplierRouter from './supplier'
+import demoRouter from './demo'
 
 const router = Router()
 
@@ -83,6 +84,9 @@ router.use('/rider', riderRouter)
 
 // ── Admin ─────────────────────────────────────────────────────────────────────
 router.use('/admin', adminRouter)
+
+// ── Demo setup (DEMO_MODE=true only) ─────────────────────────────────────────
+router.use('/admin', demoRouter)
 
 // ── Supplier ──────────────────────────────────────────────────────────────────
 router.use('/supplier', supplierRouter)

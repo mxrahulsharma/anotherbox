@@ -1,0 +1,38 @@
+FROM node:20-alpine
+WORKDIR /app
+
+# Install pnpm
+RUN npm install -g pnpm@9.1.4
+
+# Copy workspace manifests so pnpm can resolve all workspace deps
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml turbo.json ./
+
+# All workspace package manifests (pnpm needs them even if we don't build those apps)
+COPY packages/api/package.json       ./packages/api/package.json
+COPY packages/db/package.json        ./packages/db/package.json
+COPY packages/config/package.json    ./packages/config/package.json
+COPY packages/ui/package.json        ./packages/ui/package.json
+COPY packages/ui-native/package.json ./packages/ui-native/package.json
+
+# App manifests (needed for pnpm workspace resolution)
+COPY apps/web/package.json      ./apps/web/package.json
+COPY apps/admin/package.json    ./apps/admin/package.json
+COPY apps/supplier/package.json ./apps/supplier/package.json
+COPY apps/customer/package.json ./apps/customer/package.json
+COPY apps/rider/package.json    ./apps/rider/package.json
+
+# Install all workspace deps (frozen to match lockfile exactly)
+RUN pnpm install --frozen-lockfile
+
+# Copy API and DB source (the only runtime packages needed)
+COPY packages/api     ./packages/api
+COPY packages/db      ./packages/db
+COPY packages/config  ./packages/config
+
+# Generate Prisma client (must run after schema is copied)
+RUN npx prisma generate --schema=./packages/db/prisma/schema.prisma
+
+EXPOSE 4000
+
+# Run via tsx so @anotherbox/db TypeScript workspace exports resolve correctly
+CMD ["node_modules/.bin/tsx", "packages/api/src/index.ts"]
