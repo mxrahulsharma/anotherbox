@@ -120,7 +120,8 @@ router.post('/setup-demo', async (_req, res, next) => {
               create: [{
                 productId: product.id,
                 quantity: 1,
-                unitPrice: product.price,
+                price: product.price,
+                total: product.price,
               }],
             },
           },
