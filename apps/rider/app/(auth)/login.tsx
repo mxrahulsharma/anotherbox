@@ -93,10 +93,10 @@ export default function LoginScreen() {
             </Text>
           </TouchableOpacity>
 
-          {/* Dev hint */}
+          {/* Demo hint */}
           <View style={{ marginTop: 32, padding: 14, backgroundColor: '#0a1410', borderRadius: 12, borderWidth: 1, borderColor: '#1a2e22' }}>
             <Text style={{ color: '#5a7a65', fontSize: 12, textAlign: 'center', lineHeight: 18 }}>
-              Dev: +91 9876543210 / +91 9876543211 / +91 9876543212{'\n'}PIN: 1234
+              Demo: 9999000002 · PIN: 1234
             </Text>
           </View>
         </View>
